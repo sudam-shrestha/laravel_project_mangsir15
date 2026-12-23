@@ -12,7 +12,8 @@
             </div>
 
 
-            <form action="{{ route('course.store') }}" method="post">
+            <form action="{{ route('course.update', $course->id) }}" method="post">
+                @method("patch")
                 <div class="grid grid-cols-2 gap-6">
                     <div>
                         <label for="name">Enter course name</label>

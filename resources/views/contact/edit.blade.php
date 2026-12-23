@@ -11,7 +11,8 @@
                 </a>
             </div>
 
-            <form action="{{route('contact.store')}}" method="post">
+            <form action="{{route('contact.update', $contact->id)}}" method="post">
+                @method("patch")
                 <div class="grid grid-cols-2 gap-6">
                     <div>
                         <label for="name">Enter your name</label>

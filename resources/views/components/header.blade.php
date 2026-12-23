@@ -15,7 +15,7 @@
                  <li><a href="{{ route('about') }}" class="hover:text-amber-300">About</a></li>
                  <li><a href="{{route('course.index')}}" class="hover:text-amber-300">Courses</a></li>
                  <li><a href="{{route('contact.index')}}" class="hover:text-amber-300">Contact</a></li>
-                 <li><a href="/admission" class="hover:text-amber-300">Admission</a></li>
+                 <li><a href="{{route('admission.index')}}" class="hover:text-amber-300">Admission</a></li>
              </ul>
          </nav>
      </div>
