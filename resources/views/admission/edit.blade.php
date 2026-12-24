@@ -13,7 +13,7 @@
 
 
             <form action="{{ route('admission.update', $admission->id) }}" method="post">
-                @method("patch")
+                @method('patch')
                 <div class="grid grid-cols-2 gap-6">
                     <div>
                         <label for="name">Enter admission name</label>
@@ -22,14 +22,25 @@
                     </div>
 
                     <div>
-                        <label for="price">Enter admission price</label>
-                        <input type="text" name="price" id="price" class="border w-full p-2 rounded"
-                            value="{{ $admission->price }}">
+                        <label for="phone">Enter admission phone</label>
+                        <input type="text" name="phone" id="phone" class="border w-full p-2 rounded"
+                            value="{{ $admission->phone }}">
                     </div>
 
-                    <div class="col-span-2">
-                        <label for="description">Enter admission description</label>
-                        <textarea name="description" id="description" rows="6" class="border w-full p-2 rounded">{{ $admission->description }}</textarea>
+                    <div>
+                        <label for="email">Enter admission email</label>
+                        <input type="text" name="email" id="email" class="border w-full p-2 rounded"
+                            value="{{ $admission->email }}">
+                    </div>
+
+                    <div>
+                        <label for="phone">Select Course</label>
+                        <select name="course_id" id="course_id" class="border w-full p-2 rounded searchable">
+                            @foreach ($courses as $course)
+                                <option value="{{ $course->id }}"
+                                    {{ $course == $admission->course ? 'selected' : '' }}>{{ $course->name }}</option>
+                            @endforeach
+                        </select>
                     </div>
 
                     <div>

@@ -22,22 +22,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {{-- @foreach ($courses as $c)
+                    @foreach ($admissions as $admission)
+                        {{-- @php
+                            $course = App\Models\Course::find($admission->course_id);
+                        @endphp --}}
                         <tr>
                             <td class="border py-1">{{ $loop->iteration }}</td>
-                            <td class="border py-1">{{ $c->name }}</td>
-                            <td class="border py-1">Rs.{{ $c->price }}/-</td>
+                            <td class="border py-1">{{ $admission->name }}</td>
+                            <td class="border py-1">{{ $admission->phone }}</td>
+                            <td class="border py-1">{{ $admission->email }}</td>
+                            {{-- <td class="border py-1">{{ $admission->course_id }}</td> --}}
+                            <td class="border py-1">{{ $admission->course->name }}, Rs.{{ $admission->course->price }}</td>
                             <td class="border py-1 flex gap-2 justify-center items-center">
-                                <a href="{{route('admission.edit', $c->id)}}">
+                                <a href="{{ route('admission.edit', $admission->id) }}">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
-                                <form action="{{route('admission.delete', $c->id)}}" method="post">
-                                    @method("delete")
+                                <form action="{{ route('admission.delete', $admission->id) }}" method="post">
+                                    @method('delete')
                                     <button type="submit"><i class="fa-regular fa-trash-can"></i></button>
                                 </form>
                             </td>
                         </tr>
-                    @endforeach --}}
+                    @endforeach
                 </tbody>
             </table>
 
